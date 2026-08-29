@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hesti Fika Lutfiah — Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181614;
+    --paper:#F6F1E7;
+    --paper-dim:#EDE6D6;
+    --coral:#E8542B;
+    --sage:#7C8B6F;
+    --line: rgba(246,241,231,0.16);
+    --line-dark: rgba(24,22,20,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; line-height:1.05;}
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--coral);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px; background:var(--coral);
+    display:inline-block;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--coral);
+    outline-offset:3px;
+  }
+
+  /* ---------- SIGNATURE: hand-drawn squiggle underline ---------- */
+  .squiggle-link{
+    position:relative;
+    display:inline-block;
+    padding-bottom:4px;
+  }
+  .squiggle-link svg{
+    position:absolute;
+    left:0; bottom:-2px;
+    width:100%; height:8px;
+    overflow:visible;
+  }
+  .squiggle-link svg path{
+    fill:none;
+    stroke:var(--coral);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-dasharray:120;
+    stroke-dashoffset:120;
+    transition:stroke-dashoffset 0.45s ease;
+  }
+  .squiggle-link:hover svg path,
+  .squiggle-link:focus-visible svg path,
+  .squiggle-link.active svg path{
+    stroke-dashoffset:0;
+  }
+
+  /* ---------- NAVBAR ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(24,22,20,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.15rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--coral);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.85rem;
+  }
+  .nav-links{display:flex; gap:34px; font-size:0.92rem;}
+  .nav-cta{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    border:1px solid var(--line);
+    padding:9px 16px;
+    border-radius:999px;
+    transition:border-color 0.25s ease, background 0.25s ease;
+  }
+  .nav-cta:hover{border-color:var(--coral); background:rgba(232,84,43,0.1);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--paper); font-size:1.6rem; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 110px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:40px;
+    align-items:end;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 9vw, 6.6rem);
+    letter-spacing:-0.01em;
+    margin-top:18px;
+  }
+  .hero h1 .char{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(0.5em);
+    animation:riseChar 0.7s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes riseChar{
+    to{opacity:1; transform:translateY(0);}
+  }
+  .hero-sub{
+    max-width:520px;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:rgba(246,241,231,0.72);
+    margin-top:24px;
+  }
+  .hero-tagline{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.3rem;
+    color:var(--sage);
+    text-align:right;
+    max-width:220px;
+    line-height:1.35;
+  }
+  .hero-actions{
+    display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    padding:14px 26px;
+    border-radius:999px;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  }
+  .btn-solid{background:var(--coral); color:var(--ink);}
+  .btn-solid:hover{transform:translateY(-2px);}
+  .btn-outline{border:1px solid var(--line);}
+  .btn-outline:hover{border-color:var(--paper); transform:translateY(-2px);}
+
+  .hero-meta{
+    display:flex; gap:48px; margin-top:64px;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div p:first-child{
+    font-family:'Fraunces', serif; font-size:1.8rem; color:var(--coral);
+  }
+  .hero-meta div p:last-child{
+    font-family:'Space Mono', monospace; font-size:0.72rem;
+    text-transform:uppercase; letter-spacing:0.08em;
+    color:rgba(246,241,231,0.55); margin-top:4px;
+  }
+
+  /* ---------- SECTION generic ---------- */
+  section{padding:104px 0;}
+  .section-head{margin-bottom:56px;}
+  .section-head h2{font-size:clamp(2rem, 4.5vw, 3rem); margin-top:14px;}
+
+  /* ---------- ABOUT / CONTENT ---------- */
+  .about{background:var(--paper); color:var(--ink);}
+  .about .eyebrow{color:var(--coral);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .about-body p{
+    font-size:1.08rem;
+    line-height:1.8;
+    color:rgba(24,22,20,0.78);
+    margin-bottom:20px;
+  }
+  .tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;}
+  .tag{
+    font-family:'Space Mono', monospace;
+    font-size:0.76rem;
+    padding:9px 15px;
+    border:1px solid var(--line-dark);
+    border-radius:999px;
+  }
+  .about-panel{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:18px;
+    padding:36px;
+  }
+  .about-panel h3{font-size:1.15rem; margin-bottom:22px; color:var(--coral);}
+  .about-panel ul li{
+    display:flex; justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .about-panel ul li:last-child{border-bottom:none;}
+  .about-panel ul li span:last-child{font-family:'Space Mono', monospace; color:var(--sage);}
+
+  /* ---------- PORTFOLIO (content) ---------- */
+  .portfolio-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .card{
+    border-radius:16px;
+    padding:26px;
+    min-height:230px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    border:1px solid var(--line);
+    transition:transform 0.3s ease, border-color 0.3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card:hover{transform:translateY(-6px); border-color:var(--coral);}
+  .card .num{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    color:rgba(246,241,231,0.45);
+  }
+  .card h3{font-size:1.25rem; margin-top:44px;}
+  .card p{font-size:0.85rem; color:rgba(246,241,231,0.6); margin-top:10px;}
+  .card .swatch{
+    position:absolute; top:0; right:0;
+    width:90px; height:90px;
+    border-radius:0 0 0 100%;
+    opacity:0.9;
+  }
+  .card:nth-child(1){grid-column:span 2;}
+  .card:nth-child(1) .swatch{background:var(--coral);}
+  .card:nth-child(2) .swatch{background:var(--sage);}
+  .card:nth-child(3) .swatch{background:#C9A24B;}
+  .card:nth-child(4) .swatch{background:#8B6BC9;}
+  .card:nth-child(5){grid-column:span 2;}
+  .card:nth-child(5) .swatch{background:#4B90C9;}
+  .card:nth-child(6) .swatch{background:var(--coral);}
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:var(--coral);
+    color:var(--ink);
+    padding:90px 0;
+    text-align:center;
+  }
+  .cta-banner h2{font-size:clamp(2.1rem, 6vw, 3.6rem); max-width:760px; margin:0 auto 30px;}
+  .cta-banner .btn-solid{background:var(--ink); color:var(--paper);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--paper); color:var(--ink);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+  }
+  .contact-info p{font-size:1.05rem; line-height:1.75; color:rgba(24,22,20,0.75); margin-bottom:28px; max-width:400px;}
+  .contact-links li{margin-bottom:14px;}
+  .contact-links a{font-family:'Space Mono', monospace; font-size:0.92rem;}
+  .form-group{margin-bottom:20px;}
+  .form-group label{
+    display:block; font-family:'Space Mono', monospace;
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom:8px; color:rgba(24,22,20,0.6);
+  }
+  .form-group input, .form-group textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line-dark);
+    padding:12px 4px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1rem;
+    color:var(--ink);
+    transition:border-color 0.25s ease;
+  }
+  .form-group input:focus, .form-group textarea:focus{
+    outline:none; border-bottom-color:var(--coral);
+  }
+  .form-group textarea{resize:vertical; min-height:90px;}
+  .form-note{
+    font-family:'Space Mono', monospace;
+    font-size:0.74rem;
+    color:rgba(24,22,20,0.5);
+    margin-top:6px;
+    display:none;
+  }
+  .form-note.show{display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:44px 0;
+    border-top:1px solid var(--line);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px;
+  }
+  .footer-inner p{font-family:'Space Mono', monospace; font-size:0.78rem; color:rgba(246,241,231,0.55);}
+  .footer-links{display:flex; gap:24px; font-size:0.85rem;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .nav-links{
+      position:fixed; top:71px; left:0; right:0;
+      background:var(--ink);
+      flex-direction:column;
+      padding:24px;
+      gap:20px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-130%);
+      transition:transform 0.3s ease;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-toggle{display:block;}
+    .nav-cta{display:none;}
+
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-tagline{text-align:left; max-width:100%;}
+
+    .about-grid, .contact-grid{grid-template-columns:1fr; gap:40px;}
+
+    .portfolio-grid{grid-template-columns:1fr 1fr;}
+    .card:nth-child(1), .card:nth-child(5){grid-column:span 2;}
+  }
+
+  @media (max-width: 560px){
+    section{padding:72px 0;}
+    .hero{padding:64px 0 72px;}
+    .hero-meta{gap:30px;}
+    .portfolio-grid{grid-template-columns:1fr;}
+    .card:nth-child(1), .card:nth-child(5){grid-column:span 1;}
+    .footer-inner{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="mark">HF</span> Hesti Fika Lutfiah</a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="squiggle-link" href="#top">Beranda<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a></li>
+        <li><a class="squiggle-link" href="#tentang">Tentang<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a></li>
+        <li><a class="squiggle-link" href="#karya">Karya<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a></li>
+        <li><a class="squiggle-link" href="#kontak">Kontak<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a></li>
+      </ul>
+    </nav>
+    <a href="#kontak" class="nav-cta">Mulai Proyek →</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Developer · Sistem Informasi</p>
+        <h1 id="heroTitle" aria-label="Hesti Fika Lutfiah">Hesti Fika Lutfiah</h1>
+        <p class="hero-sub">Saya membangun aplikasi web yang rapi, fungsional, dan mudah dipakai — dari sistem informasi kampus, dashboard data, hingga aplikasi untuk membantu UMKM naik kelas secara digital.</p>
+        <div class="hero-actions">
+          <a href="#karya" class="btn btn-solid">Lihat Proyek</a>
+          <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+        <div class="hero-meta">
+          <div><p>10+</p><p>Proyek Dikerjakan</p></div>
+          <div><p>5+</p><p>Bahasa & Framework</p></div>
+          <div><p>100%</p><p>Selalu Belajar Hal Baru</p></div>
+        </div>
+      </div>
+      <p class="hero-tagline">"Kode yang baik lahir dari masalah yang dipahami dengan baik."</p>
+    </div>
+  </section>
+
+  <!-- ABOUT / CONTENT -->
+  <section class="about" id="tentang">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">Tentang Saya</p>
+          <h2>Menerjemahkan masalah sehari-hari menjadi solusi digital yang jalan.</h2>
+          <div class="about-body" style="margin-top:30px;">
+            <p>Saya Hesti, mahasiswi Sistem Informasi yang senang membangun aplikasi dari nol — mulai dari merancang alur pengguna, menyusun basis data, sampai menulis kode front-end dan back-end.</p>
+            <p>Saya percaya kode terbaik bukan yang paling rumit, tapi yang paling mudah dipahami dan dirawat. Setiap proyek saya mulai dengan memahami betul masalah penggunanya, baru kemudian menulis baris kode pertama.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Web Development</span>
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">Basis Data</span>
+            <span class="tag">UI/UX Sederhana</span>
+            <span class="tag">Problem Solving</span>
+          </div>
+        </div>
+        <div class="about-panel">
+          <h3>Cara Kerja</h3>
+          <ul>
+            <li><span>Riset & Analisis Kebutuhan</span><span>1–2 hari</span></li>
+            <li><span>Rancangan Alur & Wireframe</span><span>2–3 hari</span></li>
+            <li><span>Pengembangan (Coding)</span><span>Bertahap</span></li>
+            <li><span>Pengujian & Revisi</span><span>2 putaran</span></li>
+            <li><span>Deploy & Serah Terima</span><span>Siap pakai</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO / CONTENT -->
+  <section class="portfolio" id="karya">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Proyek Pilihan</p>
+        <h2>Beberapa proyek yang paling berkesan.</h2>
+      </div>
+      <div class="portfolio-grid">
+        <article class="card"><span class="swatch"></span><span class="num">01</span><h3>Sistem Informasi Perpustakaan Kampus</h3><p>Aplikasi web untuk peminjaman buku, katalog, dan laporan otomatis.</p></article>
+        <article class="card"><span class="swatch"></span><span class="num">02</span><h3>Dashboard Data Penjualan UMKM</h3><p>Visualisasi data penjualan harian untuk membantu pelaku usaha kecil.</p></article>
+        <article class="card"><span class="swatch"></span><span class="num">03</span><h3>Landing Page Company Profile</h3><p>Website profil perusahaan responsif dengan struktur navigasi jelas.</p></article>
+        <article class="card"><span class="swatch"></span><span class="num">04</span><h3>Aplikasi Manajemen Tugas Kuliah</h3><p>To-do list dengan pengingat deadline untuk mahasiswa.</p></article>
+        <article class="card"><span class="swatch"></span><span class="num">05</span><h3>Sistem Presensi Berbasis QR Code</h3><p>Pencatatan kehadiran otomatis untuk kegiatan organisasi kampus.</p></article>
+        <article class="card"><span class="swatch"></span><span class="num">06</span><h3>Website Portofolio Interaktif</h3><p>Studi kasus desain UI sederhana dengan animasi ringan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center; color:var(--ink);">Punya Ide Proyek?</p>
+      <h2 style="margin-top:16px;">Mari bangun aplikasi yang benar-benar menjawab kebutuhan Anda.</h2>
+      <a href="#kontak" class="btn btn-solid">Diskusikan Proyek Anda →</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontak">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kontak</p>
+        <h2>Ceritakan proyek Anda ke saya.</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Terbuka untuk proyek magang, kerja sama tugas kuliah, maupun kolaborasi pengembangan aplikasi. Kirim pesan singkat dan saya akan membalas secepatnya.</p>
+          <ul class="contact-links">
+            <li><a href="mailto:hesti.fika@email.com" class="squiggle-link">hesti.fika@email.com<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a></li>
+            <li><a href="#" class="squiggle-link">LinkedIn — /hestifikalutfiah<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a></li>
+            <li><a href="#" class="squiggle-link">GitHub — /hestifika<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a></li>
+          </ul>
+        </div>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Nama</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-solid">Kirim Pesan</button>
+          <p class="form-note" id="formNote">Terima kasih! Ini formulir demo statis — hubungkan ke layanan seperti Formspree agar pesan benar-benar terkirim.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 Hesti Fika Lutfiah. Dibuat untuk DevCamp Batch 2 Final Project.</p>
+    <div class="footer-links">
+      <a class="squiggle-link" href="#top">Beranda<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a>
+      <a class="squiggle-link" href="#karya">Karya<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a>
+      <a class="squiggle-link" href="#kontak">Kontak<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q 20 1, 35 5 T 70 4 T 98 5"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hero title letter-stagger animation
+  (function(){
+    const el = document.getElementById('heroTitle');
+    const text = el.textContent;
+    el.textContent = '';
+    text.split('').forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      span.style.animationDelay = (i * 0.035) + 's';
+      el.appendChild(span);
+    });
+  })();
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    navToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.textContent = '☰';
+  }));
+
+  // Demo contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formNote').classList.add('show');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
